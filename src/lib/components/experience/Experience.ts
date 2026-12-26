@@ -13,7 +13,7 @@ export const experiences: Experience[] = [
 		id: 'Bridge',
 		company: 'Bridge Wireless Solutions',
 		role: 'Software Developer ',
-		dates: 'Jun 2025 – Present',
+		dates: 'Jun 2025 – Jan 2026',
 		bullets: [
 			'Engineered core full-stack features using TypeScript, React, and Kotlin for an AWS-deployed mobile application, supporting scalable deployment and reliable data storage through Amplify, Lambda, S3, and DynamoDB, while enforcing secure access via IAM roles and least-privilege policies.',
 			'Built a customer-facing device buyback widget using React and TypeScript, integrating with existing buyback infrastructure and backend APIs to streamline the user experience and increase device buybacks by 20%.',

@@ -79,24 +79,25 @@
 	</div>
 
 	<!-- Text content -->
-	<div class="space-y-3">
-		<div class="flex items-start justify-between gap-4">
-			<h3 class="font-display text-xl text-(--color-ink) italic dark:text-(--color-ink-dark)">
+	<div class="space-y-2.5">
+		<div class="flex items-start justify-between gap-3">
+			<h3
+				class="font-display text-lg leading-snug text-(--color-ink) italic dark:text-(--color-ink-dark)"
+			>
 				{project.name}
 			</h3>
 
 			<!-- Links -->
-			<div class="flex shrink-0 items-center gap-3 pt-0.5">
+			<div class="flex shrink-0 items-center gap-3 pt-1">
 				{#if project.github}
 					<a
 						href={project.github}
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="GitHub"
-						class="text-s flex items-center gap-1.5 text-stone-600 transition-colors hover:text-(--color-ink) dark:text-zinc-400 dark:hover:text-(--color-ink-dark)"
+						aria-label="{project.name} on GitHub"
+						class="block opacity-60 transition-opacity hover:opacity-100"
 					>
-						<img src="./github.png" alt="GitHub logo" class="h-4 w-4 dark:invert" />
-						GitHub
+						<img src="./github.png" alt="" class="h-4 w-4 dark:invert" />
 					</a>
 				{/if}
 				{#if project.link}
@@ -104,8 +105,8 @@
 						href={project.link}
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="Live site"
-						class="text-s text-stone-600 transition-colors hover:text-(--color-ink) dark:text-zinc-400 dark:hover:text-(--color-ink-dark)"
+						aria-label="{project.name} live site"
+						class="text-sm text-stone-600 transition-colors hover:text-(--color-ink) dark:text-zinc-400 dark:hover:text-(--color-ink-dark)"
 					>
 						Live ↗
 					</a>
@@ -113,12 +114,12 @@
 			</div>
 		</div>
 
-		<p class="text-m leading-relaxed text-stone-600 dark:text-zinc-400">
+		<p class="text-sm leading-relaxed text-stone-600 dark:text-zinc-400">
 			{project.description}
 		</p>
 
 		<!-- Tags -->
-		<div class="flex flex-wrap gap-2">
+		<div class="flex flex-wrap gap-1.5">
 			{#each project.tech as tag}
 				<span
 					class="rounded-full border border-(--color-border) px-2.5 py-0.5 text-[11px] tracking-wide text-stone-600 dark:border-(--color-border-dark) dark:text-zinc-400"

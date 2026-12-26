@@ -15,9 +15,9 @@
 				</p>
 			</FadeUp>
 
-			<div class="space-y-16">
+			<div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
 				{#each projects as project, i}
-					<FadeUp delay={i * 0.08}>
+					<FadeUp delay={i * 80}>
 						<ProjectCard {project} />
 					</FadeUp>
 				{/each}
