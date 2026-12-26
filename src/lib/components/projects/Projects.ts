@@ -23,6 +23,15 @@ export const projects: Project[] = [
 		link: 'https://www.album-tracker.com/'
 	},
 	{
+		id: 'zahandodle',
+		name: 'Jojo Stand Guessing Game',
+		description: "A daily puzzle game, where users guess 5 stands from Jojo's Bizarre Adventure.",
+		github: 'https://github.com/ArhamRiaz/jojo-puzzle',
+		tech: ['Python', 'TypeScript', 'React', 'Supabase'],
+		thumbnail: './zahandodle.png',
+		link: 'https://zahandodle.app/'
+	},
+	{
 		id: 'wordle',
 		name: 'Wordle Solving Agent',
 		description:
