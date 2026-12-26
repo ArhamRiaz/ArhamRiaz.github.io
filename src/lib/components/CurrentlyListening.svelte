@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 
-	const LASTFM_API_KEY = '824f715736228f698a7b9d2b6c9e1050';
-	const LASTFM_USERNAME = 'bangloo';
+	// The Cloudflare Worker in /worker, which talks to Spotify
+	const WORKER_URL = 'https://currently-listening.ntosee639.workers.dev/';
 
 	type Track = {
 		name: string;
@@ -18,23 +18,15 @@
 
 	async function fetchTrack() {
 		try {
-			const res = await fetch(
-				`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USERNAME}&api_key=${LASTFM_API_KEY}&limit=1&format=json`
-			);
-			const data = await res.json();
-			const t = data.recenttracks?.track?.[0];
-			if (!t) return;
+			const res = await fetch(WORKER_URL);
+			if (!res.ok) throw new Error(`Worker returned ${res.status}`);
+			const data: { track: Track | null } = await res.json();
+			if (!data.track) throw new Error('No recent tracks');
 
-			track = {
-				name: t.name,
-				artist: t.artist['#text'],
-				// index 2 = medium (174x174), index 3 = large (300x300)
-				albumArt: t.image[3]['#text'] || t.image[2]['#text'],
-				url: t.url,
-				nowPlaying: t['@attr']?.nowplaying === 'true'
-			};
+			track = data.track;
 			error = false;
-		} catch {
+		} catch (e) {
+			console.error('Failed to fetch latest track', e);
 			error = true;
 		}
 	}
@@ -71,7 +63,7 @@
 						class="w-full object-cover"
 					/>
 				{:else}
-					<!-- Fallback if Last.fm has no art (rare) -->
+					<!-- Fallback if Spotify has no art (rare) -->
 					<div
 						class="flex h-40 w-full items-center justify-center rounded-xl bg-stone-200 dark:bg-zinc-800"
 					>
