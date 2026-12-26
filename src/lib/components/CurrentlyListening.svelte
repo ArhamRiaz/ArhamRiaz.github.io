@@ -4,11 +4,12 @@
 	// The Cloudflare Worker in /worker, which talks to Spotify
 	const WORKER_URL = 'https://currently-listening.ntosee639.workers.dev/';
 
+	const LASTFM_URL = 'https://www.last.fm/user/bangloo';
+
 	type Track = {
 		name: string;
 		artist: string;
 		albumArt: string;
-		url: string;
 		nowPlaying: boolean;
 	};
 
@@ -52,7 +53,7 @@
 	</p>
 
 	{#if track && !error}
-		<a href={track.url} target="_blank" rel="noopener noreferrer" class="block">
+		<a href={LASTFM_URL} target="_blank" rel="noopener noreferrer" class="block">
 			<div
 				class="overflow-hidden rounded-xl shadow-md transition-transform duration-300 group-hover:scale-105"
 			>
