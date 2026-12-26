@@ -14,8 +14,16 @@
 	onMount(() => {
 		theme = mode.current;
 
+		const wide = window.matchMedia('(min-width: 80rem)');
+
 		const handleScroll = () => {
 			scrolled = window.scrollY > 24;
+
+			// The sections sit side by side on xl screens, so none is "active"
+			if (wide.matches) {
+				activeSection = '';
+				return;
+			}
 
 			const sections = ['about', 'experience', 'projects', 'currently'];
 			for (const id of [...sections].reverse()) {
@@ -28,8 +36,12 @@
 		};
 
 		window.addEventListener('scroll', handleScroll, { passive: true });
+		wide.addEventListener('change', handleScroll);
 		handleScroll();
-		return () => window.removeEventListener('scroll', handleScroll);
+		return () => {
+			window.removeEventListener('scroll', handleScroll);
+			wide.removeEventListener('change', handleScroll);
+		};
 	});
 
 	function handleToggle() {
@@ -91,7 +103,9 @@
 			: 'border-b border-transparent bg-transparent'}
 		"
 	>
-		<div class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
+		<div
+			class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4 xl:max-w-[90rem] xl:px-14"
+		>
 			<!-- Left: name as anchor -->
 			<a
 				href="#about"
@@ -173,7 +187,7 @@
 	</header>
 
 	<!-- ── Page content ── -->
-	<div class="relative z-10 mx-auto max-w-3xl px-6 pt-24">
+	<div class="relative z-10 mx-auto max-w-3xl px-6 pt-24 xl:max-w-[90rem] xl:px-14">
 		<main>
 			{@render children()}
 		</main>

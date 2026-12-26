@@ -41,7 +41,7 @@
 	onDestroy(() => clearInterval(interval));
 </script>
 
-<div class="group w-40">
+<div class="group w-40 xl:w-full">
 	<p class="mb-3 text-xs text-stone-400 dark:text-zinc-500">
 		Listening
 		{#if track?.nowPlaying}

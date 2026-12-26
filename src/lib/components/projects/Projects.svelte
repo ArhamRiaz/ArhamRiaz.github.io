@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { projects } from './Projects';
 	import ProjectCard from './ProjectCard.svelte';
-	import FadeUp from '../FadeUp.svelte';
+	import FadeUp from '$lib/components/FadeUp.svelte';
 </script>
 
 <section id="projects" class="pb-32">
@@ -15,7 +15,7 @@
 				</p>
 			</FadeUp>
 
-			<div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2">
+			<div class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-1">
 				{#each projects as project, i}
 					<FadeUp delay={i * 80}>
 						<ProjectCard {project} />

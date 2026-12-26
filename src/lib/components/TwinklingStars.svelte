@@ -7,15 +7,11 @@
 	export let maxSize = 30;
 	export let twinkleSpeed = 2;
 
-	// Stars won't appear in the horizontal band between these two percentages.
-	// 22–78% covers a centered max-w-3xl column on most screens.
-	export let deadZoneLeft = 22;
-	export let deadZoneRight = 78;
-
 	type Star = {
 		id: number;
 		top: number;
-		left: number;
+		side: 'left' | 'right';
+		offset: number; // 0 = screen edge, 1 = edge of the content
 		size: number;
 		duration: number;
 		delay: number;
@@ -24,18 +20,12 @@
 
 	let stars: Star[] = [];
 
-	function randomLeft(): number {
-		// Randomly place in left margin OR right margin — never the center band
-		return Math.random() < 0.5
-			? Math.random() * deadZoneLeft
-			: deadZoneRight + Math.random() * (100 - deadZoneRight);
-	}
-
 	onMount(() => {
 		stars = Array.from({ length: numberOfStars }, (_, i) => ({
 			id: i,
 			top: Math.random() * 100,
-			left: randomLeft(),
+			side: i % 2 ? 'left' : 'right',
+			offset: Math.random(),
 			size: Math.random() * (maxSize - minSize) + minSize,
 			duration: twinkleSpeed + Math.random() * 2,
 			delay: Math.random() * 3,
@@ -50,7 +40,7 @@
 			class="twinkling-star"
 			style="
 				top: {star.top}%;
-				left: {star.left}%;
+				{star.side}: calc((var(--margin) - {star.size}px) * {star.offset});
 				width: {star.size}px;
 				height: {star.size}px;
 				animation-duration: {star.duration}s;
@@ -65,6 +55,8 @@
 
 <style>
 	.twinkling-stars-container {
+		/* Space beside the content. Matches the max width + padding in +layout.svelte */
+		--margin: calc(max(0px, (100% - 48rem) / 2) + 1.5rem);
 		position: fixed;
 		top: 0;
 		left: 0;
@@ -74,6 +66,12 @@
 		/* keep the stars behind page content */
 		z-index: 0;
 		overflow: hidden;
+	}
+
+	@media (min-width: 80rem) {
+		.twinkling-stars-container {
+			--margin: calc(max(0px, (100% - 90rem) / 2) + 3.5rem);
+		}
 	}
 
 	.twinkling-star {
