@@ -63,10 +63,9 @@
 
 	<div class="bio max-w-xl space-y-4" class:visible={bioVisible}>
 		<p class="text-lg leading-relaxed text-stone-600 dark:text-zinc-400">
-			I'm a software developer at Bridge Wireless Solutions, just starting out my career, eager to
-			explore more of the tech world and excited to expand my skills. I enjoy spending most of my
-			time building projects that answer a question or need that I or others have, and that are
-			functional and fun.
+			I'm a software developer just starting out my career, eager to explore more of the tech world
+			and excited to expand my skills. I enjoy spending most of my time building projects that
+			answer a question or need that I or others have, and that are functional and fun.
 		</p>
 		<p class="text-lg leading-relaxed text-stone-600 dark:text-zinc-400">
 			My hobbies include: rock climbing, film, the NBA, reading manga and playing video games. Feel
